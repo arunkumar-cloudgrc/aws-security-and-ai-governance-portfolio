@@ -1,7 +1,7 @@
 # 🔐 Identity Governance & Access Analysis - Advancing AWS Security Beyond Baseline & Detection
 ### Project 3 of 4 - AWS Cloud Security Governance Portfolio
 
-> **TL;DR:** A four-role least-privilege IAM architecture with continuous external-access detection and a quarterly-style credential audit - the same identity-governance discipline I ran for 20 years via IBM Guardium and Tripwire, rebuilt natively on AWS IAM.
+> **TL;DR:** A four-role least-privilege IAM architecture with continuous external-access detection and a quarterly-style credential audit - the same control discipline I've run for 13 years with IBM Guardium and Tripwire, rebuilt natively on AWS IAM.
 
 I designed and deployed a least-privilege IAM governance layer - permission-boundary-capped roles, IAM Access Analyzer for external-access detection, and a structured credential-hygiene review - then documented the direct bridge between this and 20 years of enterprise identity governance (IBM Guardium DAM, Tripwire FIM, IAM controls). The result: a cloud IAM estate where every role has a documented purpose, every external-access path is continuously detected rather than periodically guessed at, and every control traces to a named clause across 13 global frameworks - the exact evidence a Cloud Security Architect or Governance Lead interview is actually testing for.
 
