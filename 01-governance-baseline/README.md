@@ -241,17 +241,17 @@ Honest architectural trade-offs ; the kind of thing that separates "I deployed s
 
 ## Deliverables Checklist
 
-- [ ] `iam-roles.yaml` deployed ; stack status `CREATE_COMPLETE`
-- [ ] `s3-audit-bucket.yaml` deployed ; SSE-KMS, versioning, Object Lock all confirmed in console
-- [ ] AWS Config enabled + 10 managed rules deployed and evaluated
-- [ ] CloudTrail multi-region trail created, log file validation confirmed
-- [ ] GuardDuty enabled, sample findings generated and reviewed, then suspended to avoid post-trial cost
-- [ ] KMS key created with documented role separation (admin ≠ decrypt user)
-- [ ] 7 screenshots captured, account ID and ARNs redacted (see redaction checklist)
-- [ ] `mas-trm-control-mapping.md` / 13-framework mapping doc written
-- [ ] `.github/workflows/validate-p1.yml` created and passing (green check on PR)
-- [ ] This README completed and committed
-- [ ] Feature branch → PR → CI green → squash-merged into `main`
+- [x] `iam-roles.yaml` deployed ; stack status `CREATE_COMPLETE`
+- [x] `s3-audit-bucket.yaml` deployed ; SSE-KMS, versioning, Object Lock all confirmed in console
+- [x] AWS Config enabled + 10 managed rules deployed and evaluated
+- [x] CloudTrail multi-region trail created, log file validation confirmed
+- [x] GuardDuty enabled, sample findings generated and reviewed, then suspended to avoid post-trial cost
+- [x] KMS key created with documented role separation (admin ≠ decrypt user)
+- [x] 7 screenshots captured, account ID and ARNs redacted (see redaction checklist)
+- [x] `mas-trm-control-mapping.md` / 13-framework mapping doc written
+- [x] `.github/workflows/validate-p1.yml` created and passing (green check on PR)
+- [x] This README completed and committed
+- [x] Feature branch → PR → CI green → squash-merged into `main`
 
 ---
 
