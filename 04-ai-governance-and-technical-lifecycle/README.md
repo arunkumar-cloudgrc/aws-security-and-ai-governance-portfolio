@@ -148,7 +148,7 @@ flowchart LR
 
 ## 🚫 Signature Governance Decision — The Gate 2 Block
 
-In the worked scenario, **counterfactual pair testing** uses 120 matched pairs / 240 synthetic profiles, with every financial variable held identical within each pair and only the investigated attribute varied. The design threshold — **DIR ≥ 0.80** using the four-fifths concept — is declared before the scenario test runs.
+In the worked scenario, **counterfactual pair testing** uses 120 matched pairs / 240 synthetic profiles, measuring the final decision after human review of routed cases, with every financial variable held identical within each pair and only the investigated attribute varied. The design threshold — **DIR ≥ 0.80** using the four-fifths concept — is declared before the scenario test runs.
 
 **The worked result is 0.67.** The scenario therefore records a Gate 2 block rather than moving the threshold after seeing the result. The exercise deliberately includes a realistic delivery-pressure argument — no demographic field in the scoring feature set and a committed date approaching — to test whether governance authority survives schedule pressure.
 
@@ -156,7 +156,7 @@ My contribution was to design the threshold, decision logic, evidence chain, dia
 
 | | |
 |---|---|
-| **Root cause** | Postal district in **retrieval corpus metadata**, carried from a predecessor schema with no recorded purpose. The scoring feature set was clean — the disparity entered through the retrieval layer, the surface conventional model review doesn't inspect |
+| **Root cause** | Postal district in **retrieval corpus metadata**, carried from a predecessor schema with no recorded purpose. The scoring feature set was clean — the disparity entered through the retrieval layer, the surface conventional model review doesn't inspect. Scores were identical within each pair, so the disparity arose after scoring: narration surfaced adverse-action guidance more often for some areas, driving more referrals and declines at human review | 
 | **Diagnostic (worked scenario)** | Retrieval-chunk differential is modelled at **2.3×** for the four lowest-income segments. The outcome metric signals a problem; this diagnostic is used to locate the retrieval-side effect |
 | **Remediation** | **Structural, not compensatory** — field deleted, address added to the redaction entity set so upstream reintroduction can't silently restore it, prompt constrained to exclude geography |
 | **Re-test (worked scenario)** | **0.89.** Retrieval differential is modelled at 1.1; the scenario records release 11 days after the block |
