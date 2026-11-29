@@ -6,7 +6,7 @@ A fully documented, deployed security baseline for a single AWS account. It depl
 
 Rather than treating "security baseline" as a checklist of services turned on, this project treats it as a **governance artefact**: every control is deployed with a named regulatory driver, every control has an evidence trail, and every control is mapped to the specific framework clause it satisfies. The goal is to demonstrate the way a Cloud Security Architect or Cloud Governance Lead actually thinks ; regulatory requirement → control design → technical implementation → auditable evidence ; not just "here are some AWS services I turned on." By aligning with OWASP Top 10:2025 and CSA Top Threats 2025, this project demonstrates that governance controls are not just compliance artifacts ; they actively remediate real attack scenarios.
 
-**Author context:** Built by a 20-year enterprise security practitioner (IBM Guardium DAM, Tripwire FIM, enterprise IAM governance) transitioning that governance discipline into a native AWS control plane.
+**Author context:** Built by a security practitioner with 21+ years in enterprise IT, including 13+ years in security at a global bank (IBM Guardium DAM, Tripwire FIM) transitioning that governance discipline into a native AWS control plane.
 
 ---
 
