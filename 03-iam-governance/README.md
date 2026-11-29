@@ -236,11 +236,20 @@ flowchart TB
 
 ## Questions to Answer in Your Documentation
 
-- What assumptions did you make about the account's existing state (e.g. was root MFA already enforced) before layering this project's IAM controls on top?
-- What are this project's explicit limitations - which layers (network, data, application) does it *not* cover, and why?
-- How would the four-role model need to change for a 50-person engineering org rather than a portfolio account?
-- What would you build next - Access Analyzer organization-wide aggregation, SCPs at the AWS Organizations level, or automated credential-report remediation?
-- Where does Access Analyzer's coverage end and where does the credential report's coverage begin - can you draw that boundary precisely if asked?
+**Q: What assumptions did you make about the account's existing state before layering this project's IAM controls on top?**
+This project assumes the account-level governance baseline from Project 1 is already in place—specifically root account MFA enforcement, multi-region CloudTrail logging, the immutable SSE-KMS S3 audit bucket, and AWS Config. Project 3 builds identity governance directly on top of that foundation rather than rebuilding account-level logging and compliance controls.
+
+**Q: What are this project's explicit limitations — which layers does it not cover, and why?**
+This project is deliberately scoped to the **Identity** layer (plus CI static analysis via `cfn-lint` and `checkov`). It does not cover **Network** (no VPC deployed), **Application** (no runtime workloads), or **Data** controls beyond the `Developer` role's limited S3 scope. Data protection, logging, and real-time threat detection live in Projects 1 and 2, keeping each repo focused and auditable rather than padded.
+
+**Q: How would the four-role model need to change for a 50-person engineering org rather than a portfolio account?**
+Four static roles work for portfolio clarity, but would create permission creep or role sprawl at 50+ engineers. At that scale, I would move to federated access via AWS IAM Identity Center (SSO) backed by a corporate IdP, introduce Attribute-Based Access Control (ABAC) using session and resource tags to scope access dynamically, and enforce non-negotiable guardrails across accounts using AWS Organizations Service Control Policies (SCPs).
+
+**Q: What would you build next — organization-wide Access Analyzer, SCPs, or automated credential-report remediation?**
+In order of risk reduction: first, **AWS Organizations SCPs** to enforce preventive guardrails across every account; second, **organization-wide IAM Access Analyzer aggregation** to centralize external and cross-account exposure findings; and third, **automated credential-hygiene enforcement** (alerting key owners at 75 days and automatically disabling unrotated keys past 90 days, with a governed exception path).
+
+**Q: Where does Access Analyzer's coverage end and where does the credential report's coverage begin?**
+IAM Access Analyzer continuously evaluates **resource-based policies** (such as S3 bucket policies, KMS key policies, and IAM role trust policies) to detect unintended external or cross-account access paths. It does not inspect IAM-user credential hygiene—that is where the **Credential Report** takes over, tracking MFA enforcement, dormant accounts, and access keys unrotated past 90 days. Paired with permission boundaries (which cap maximum role permissions), the three controls cover distinct IAM risk surfaces without leaving a blind spot between them.
 
 ---
 
