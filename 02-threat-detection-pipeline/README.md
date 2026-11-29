@@ -11,7 +11,7 @@ Governance Baseline (Project 1) answered *"is this account configured correctly?
 
 It is an automated detection pipeline covering the four highest-risk event patterns identified from this portfolio's own threat model — IAM policy change detected or access key creation, root account login, S3 public-access changes, and high-severity GuardDuty findings — routed to a notification channel within **60 seconds to low minutes** of occurrence, backed by four written incident-response runbooks that define exactly what happens next. It is organised into three deliberately separate layers — **Detection, Correlation, Response** — because conflating them is how detection pipelines become either too noisy to trust or too rigid to extend.
 
-**Author context:** Built by a 20-year enterprise security practitioner (IBM Guardium DAM, Tripwire FIM, enterprise IAM governance) extending Project 1's governance baseline into a real-time detection and response capability.
+**Author context:** Built by a security practitioner with 21+ years in enterprise IT, including 13+ years in security at a global bank (IBM Guardium DAM and Tripwire FIM) extending Project 1's governance baseline into a real-time detection and response capability.
 
 ---
 
@@ -34,7 +34,7 @@ This isn't a hypothetical framing. The **Cloud Security Alliance's Top Threats t
 |---|---|
 | High-risk events go unnoticed between Config's evaluation cycles | EventBridge + CloudWatch Alarms close the gap with 60-second-to-low-minute detection on named threat scenarios |
 | Regulatory notification clocks (MAS TRM 1-hour, GDPR 72-hour) start at *awareness*, not at discovery | Near-real-time detection means the clock starts when the event happens, not days later during a manual review |
-| Inconsistent incident response depending on who's on call | Three written runbooks (IRP-001/002/003/004) mean the response doesn't depend on institutional memory |
+| Inconsistent incident response depending on who's on call | Four written runbooks (IRP-001/002/003/004) mean the response doesn't depend on institutional memory |
 | Alert fatigue makes teams ignore monitoring tools | Severity-filtered GuardDuty routing (≥7 only) and single-purpose EventBridge rules — no broad heuristics needing constant tuning |
 | "We have monitoring" claims that don't survive scrutiny | Coverage is stated as a number against a named benchmark (Section on Controls Mapping), with gaps documented, not hidden |
 
@@ -50,7 +50,7 @@ A Cloud Security Architect isn't hired to turn on GuardDuty and call it done —
 
 - **Detection layer** — 3 CloudWatch Alarms (root login, IAM policy change, S3 bucket policy change) + GuardDuty behavioural detection, layered on Project 1's CloudTrail and Config
 - **Correlation layer** — 4 EventBridge event-pattern rules that match specific high-risk API calls and route them, plus a consolidating Alarms + GuardDuty + a live Logs Insights query into one screen
-- **Response layer** — an SNS topic delivering notifications, and three incident-response runbooks (IRP-001/002/003/004) defining confirm → contain → rollback → evidence-preservation steps with regulatory clocks built in
+- **Response layer** — an SNS topic delivering notifications, and four incident-response runbooks (IRP-001/002/003/004) defining confirm → contain → rollback → evidence-preservation steps with regulatory clocks built in
 - **Governance documentation** — 13-framework control mapping led by CIS AWS Foundations Benchmark, NIST CSF 2.0, ISO 27001, and MAS TRM 2021, plus this README and a GitHub Actions CI pipeline 
 
 ---
