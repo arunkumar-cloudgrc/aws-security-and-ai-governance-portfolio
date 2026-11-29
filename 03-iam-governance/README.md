@@ -264,6 +264,6 @@ flowchart TB
 | 1 | Security Governance Baseline | Policy-as-code IAM, encryption, compliance, detection |
 | 2 | Threat Detection & Alerting Pipeline | EventBridge/CloudWatch real-time detection, IR runbooks |
 | **3** | **IAM Governance & Access Analysis** *(this repo)* | Least-privilege IAM, Access Analyzer, enterprise-IAM bridge |
-| 4 | AI Governance Framework (Bedrock) | AI risk register, guardrails policy, EU AI Act / ISO 42001 mapping |
+| 4 | AI Governance for Credit Decisioning | AI risk register, guardrails policy, EU AI Act / ISO 42001 mapping |
 
 **Author:** Arunkumar Devaraj - Cloud Security & AI Governance | CCSP, CAIGS | 21+ years enterprise IT, including 13+ years in security (IBM Guardium DAM, Tripwire FIM) within a global regulated bank | Targeting AI Governance, AI Risk, AI Assurance and Technology Risk roles.
