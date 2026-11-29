@@ -93,7 +93,7 @@ A complete AI governance lifecycle for a system classified **high-risk under EU 
 
 ### The signature governance decision
 
-In the worked scenario, counterfactual fairness testing returns a **disparate impact ratio of 0.67** against a threshold of **0.80 declared before testing.** The governance design therefore records a Gate 2 block. The scenario traces the disparity to postal district in retrieval-corpus metadata rather than the scoring feature set, applies structural remediation and models a re-test at **0.89**, with release **11 scenario-days later**.
+In the worked scenario, counterfactual fairness testing of final decisions returns a **disparate impact ratio of 0.67** against a threshold of **0.80 declared before testing.** The governance design therefore records a Gate 2 block. The scenario traces the disparity to postal district in retrieval-corpus metadata rather than the scoring feature set, scores were identical within each pair, so the disparity arose after scoring, where the narration surfaced adverse-action guidance more often for some areas at human review, applies structural remediation and models a re-test at **0.89**, with release **11 scenario-days later**.
 
 **The block record remains above the later release record** so the evidence chain demonstrates that the governance gate is capable of returning "no." A gate log containing only approvals cannot demonstrate that authority.
 
