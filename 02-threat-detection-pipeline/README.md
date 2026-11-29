@@ -11,7 +11,7 @@ Governance Baseline (Project 1) answered *"is this account configured correctly?
 
 It is an automated detection pipeline covering the four highest-risk event patterns identified from this portfolio's own threat model — IAM policy change detected or access key creation, root account login, S3 public-access changes, and high-severity GuardDuty findings — routed to a notification channel within **60 seconds to low minutes** of occurrence, backed by four written incident-response runbooks that define exactly what happens next. It is organised into three deliberately separate layers — **Detection, Correlation, Response** — because conflating them is how detection pipelines become either too noisy to trust or too rigid to extend.
 
-**Author context:** Built by a 20-year enterprise security practitioner (IBM Guardium DAM, Tripwire FIM, enterprise IAM governance) extending Project 1's governance baseline into a real-time detection and response capability.
+**Author context:** Built by a security practitioner with 21+ years in enterprise IT, including 13+ years in security at a global bank (IBM Guardium DAM and Tripwire FIM) extending Project 1's governance baseline into a real-time detection and response capability.
 
 ---
 
@@ -34,7 +34,7 @@ This isn't a hypothetical framing. The **Cloud Security Alliance's Top Threats t
 |---|---|
 | High-risk events go unnoticed between Config's evaluation cycles | EventBridge + CloudWatch Alarms close the gap with 60-second-to-low-minute detection on named threat scenarios |
 | Regulatory notification clocks (MAS TRM 1-hour, GDPR 72-hour) start at *awareness*, not at discovery | Near-real-time detection means the clock starts when the event happens, not days later during a manual review |
-| Inconsistent incident response depending on who's on call | Three written runbooks (IRP-001/002/003/004) mean the response doesn't depend on institutional memory |
+| Inconsistent incident response depending on who's on call | Four written runbooks (IRP-001/002/003/004) mean the response doesn't depend on institutional memory |
 | Alert fatigue makes teams ignore monitoring tools | Severity-filtered GuardDuty routing (≥7 only) and single-purpose EventBridge rules — no broad heuristics needing constant tuning |
 | "We have monitoring" claims that don't survive scrutiny | Coverage is stated as a number against a named benchmark (Section on Controls Mapping), with gaps documented, not hidden |
 
@@ -50,7 +50,7 @@ A Cloud Security Architect isn't hired to turn on GuardDuty and call it done —
 
 - **Detection layer** — 3 CloudWatch Alarms (root login, IAM policy change, S3 bucket policy change) + GuardDuty behavioural detection, layered on Project 1's CloudTrail and Config
 - **Correlation layer** — 4 EventBridge event-pattern rules that match specific high-risk API calls and route them, plus a consolidating Alarms + GuardDuty + a live Logs Insights query into one screen
-- **Response layer** — an SNS topic delivering notifications, and three incident-response runbooks (IRP-001/002/003/004) defining confirm → contain → rollback → evidence-preservation steps with regulatory clocks built in
+- **Response layer** — an SNS topic delivering notifications, and four incident-response runbooks (IRP-001/002/003/004) defining confirm → contain → rollback → evidence-preservation steps with regulatory clocks built in
 - **Governance documentation** — 13-framework control mapping led by CIS AWS Foundations Benchmark, NIST CSF 2.0, ISO 27001, and MAS TRM 2021, plus this README and a GitHub Actions CI pipeline 
 
 ---
@@ -316,14 +316,14 @@ The operational core of this project — not just what fires, but what a respond
 
 ## Deliverables Checklist
 
-- [ ] `cloudwatch-alarms.yaml` deployed — 3 alarms + SNS topic, subscription confirmed
-- [ ] All 4 EventBridge rules created and verified `ENABLED` (`aws events list-rules`)
-- [ ] 4 incident-response runbooks written (IRP-001/002/003/004)
-- [ ] Screenshots captured — EventBridge rules, CloudWatch alarms, GuardDuty findings, sns topics config, AWS email notifications (account ID redacted)
-- [ ] `.github/workflows/validate-p2.yml` created and passing (green check on PR)
-- [ ] This README completed and committed
-- [ ] Feature branch → PR → CI green → squash-merged into `main`
-- [ ] LinkedIn post published (continuation of Project 1's post)
+- [x] `cloudwatch-alarms.yaml` deployed — 3 alarms + SNS topic, subscription confirmed
+- [x] All 4 EventBridge rules created and verified `ENABLED` (`aws events list-rules`)
+- [x] 4 incident-response runbooks written (IRP-001/002/003/004)
+- [x] Screenshots captured — EventBridge rules, CloudWatch alarms, GuardDuty findings, sns topics config, AWS email notifications (account ID redacted)
+- [x] `.github/workflows/validate-p2.yml` created and passing (green check on PR)
+- [x] This README completed and committed
+- [x] Feature branch → PR → CI green → squash-merged into `main`
+- [x] LinkedIn post published (continuation of Project 1's post)
 
 ---
 
@@ -333,7 +333,7 @@ The operational core of this project — not just what fires, but what a respond
 They solve different problems. EventBridge matches discrete, meaningful API events as they happen, regardless of volume. CloudWatch Alarms are threshold-based over a metric stream, better suited to statistical conditions. I use them together deliberately.
 
 **Q: Walk me through what happens end-to-end when someone logs in as root.**
-CloudTrail records the sign-in event, the CloudWatch alarm evaluates within 60 seconds, the alarm action targets SNS, and the on-call person gets an email. They follow runbook IRP-001: confirm the source IP, decide if it's authorised, and if not, rotate credentials and start the MAS/GDPR notification clock immediately.
+CloudTrail records the sign-in event, the CloudWatch alarm evaluates within 60 seconds, the alarm action targets SNS, and the on-call person gets an email. They follow runbook IRP-002: confirm the source IP, decide if it's authorised, and if not, rotate credentials and start the MAS/GDPR notification clock immediately.
 
 **Q: Your CIS coverage number is 21% — isn't that a weakness to admit?**
 It would be a weakness to hide it. Every security programme has to prioritize, and I can explain exactly why these 3 controls came first — they map to CSA's top two ranked cloud threats industry-wide. Naming the other 10 as a documented roadmap, rather than implying complete coverage, is what I'd want to see from someone reporting to me.
@@ -375,6 +375,6 @@ This is Project 2 of a 4-project AWS Cloud Security Governance portfolio:
 | 1 | Security Governance Baseline | Policy-as-code IAM, encryption, compliance, detection |
 | **2** | ** Automated Threat Detection & Alerting Pipeline** *(this repo)* | EventBridge/CloudWatch real-time detection, IR runbooks |
 | 3 | IAM Governance & Access Analysis | Access Analyzer, credential review, enterprise-IAM bridge |
-| 4 | AI Governance Framework (Bedrock) | AI risk register, guardrails policy, EU AI Act / ISO 42001 mapping |
+| 4 | AI Governance for Credit Decisioning | AI risk register, guardrails policy, EU AI Act / ISO 42001 mapping |
 
-**Author:** Arunkumar Devaraj ; Cloud Security Architect | IAM & Governance | CCSP, 12 years enterprise security (IBM Guardium DAM, Tripwire FIM, enterprise IAM governance) transitioning into Cloud Security Architect / Cloud Governance Lead roles.
+**Author:** Arunkumar Devaraj - Cloud Security & AI Governance | CCSP, CAIGS | 21+ years enterprise IT, including 13+ years in security (IBM Guardium DAM, Tripwire FIM) within a global regulated bank | Targeting AI Governance, AI Risk, AI Assurance and Technology Risk roles.

@@ -3,7 +3,7 @@
 > **Four projects tracing one discipline across two control planes** — establish a baseline, monitor continuously, flag deviation, remediate on a cadence, and defend the evidence to an auditor. Projects 1–3 apply it to AWS infrastructure. Project 4 applies it to a high-risk AI system.
 
 **Arunkumar Devaraj** — Security Specialist (Vice President), NatWest Group
-20+ years enterprise security · 12+ years in a global regulated bank · CCSP · CAIGS
+21+ years enterprise IT · 13+ years in security within a global regulated bank · CCSP · CAIGS
 [LinkedIn](https://linkedin.com/in/arunkumar-cloudgrc) · Targeting AI Governance, AI Risk, AI Assurance and Technology Risk roles
 
 ---
@@ -137,7 +137,7 @@ In the worked scenario, counterfactual fairness testing returns a **disparate im
 **Certifications:** CCSP, (ISC)² · Certified AI Governance Specialist (CAIGS) · IBM InfoSphere Guardium · Tripwire Enterprise · ITIL v3 · Certified ScrumMaster
 **Education:** MBA (Systems), Periyar University · B.Sc. Computer Technology, K.S. Rangasamy College of Technology
 
-**Current role:** Security Specialist (VP), NatWest Group — directing the Group's global Database Activity Monitoring and File Integrity Monitoring control estate across 700+ enterprise databases spanning AWS, GCP and private cloud, in a multi-jurisdiction banking environment. Owns traceability from regulatory requirement through policy and control design to audit-ready evidence.
+**Current role:** Security Specialist (VP), NatWest Group — directing the Group's global Database Activity Monitoring and File Integrity Monitoring control estate across 800+ enterprise databases spanning on-premises, AWS, GCP and Oracle Cloud@Customer, in a multi-jurisdiction banking environment. Owns traceability from regulatory requirement through policy and control design to audit-ready evidence.
 
 ---
 

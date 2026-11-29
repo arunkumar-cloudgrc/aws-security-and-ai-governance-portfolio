@@ -1,9 +1,9 @@
 # 🔐 Identity Governance & Access Analysis - Advancing AWS Security Beyond Baseline & Detection
 ### Project 3 of 4 - AWS Cloud Security Governance Portfolio
 
-> **TL;DR:** A four-role least-privilege IAM architecture with continuous external-access detection and a quarterly-style credential audit - the same identity-governance discipline I ran for 20 years via IBM Guardium and Tripwire, rebuilt natively on AWS IAM.
+> **TL;DR:** A four-role least-privilege IAM architecture with continuous external-access detection and a quarterly-style credential audit - the same control discipline I've run for 13 years with IBM Guardium and Tripwire, rebuilt natively on AWS IAM.
 
-I designed and deployed a least-privilege IAM governance layer - permission-boundary-capped roles, IAM Access Analyzer for external-access detection, and a structured credential-hygiene review - then documented the direct bridge between this and 20 years of enterprise identity governance (IBM Guardium DAM, Tripwire FIM, IAM controls). The result: a cloud IAM estate where every role has a documented purpose, every external-access path is continuously detected rather than periodically guessed at, and every control traces to a named clause across 13 global frameworks - the exact evidence a Cloud Security Architect or Governance Lead interview is actually testing for.
+I designed and deployed a least-privilege IAM governance layer - permission-boundary-capped roles, IAM Access Analyzer for external-access detection, and a structured credential-hygiene review - then documented the direct bridge between this and 21 years of enterprise identity governance (IBM Guardium DAM and Tripwire FIM). The result: a cloud IAM estate where every role has a documented purpose, every external-access path is continuously detected rather than periodically guessed at, and every control traces to a named clause across 13 global frameworks - the exact evidence a Cloud Security Architect or Governance Lead interview is actually testing for.
 
 ---
 
@@ -23,7 +23,7 @@ It deploys a four-role least-privilege IAM hierarchy (`SecurityAuditor`, `Develo
 | External/cross-account access exposure goes undetected between manual reviews | IAM Access Analyzer evaluates resource-based policies continuously, not on a quarterly audit cycle | **Detection latency: minutes**, vs. a manual quarterly review baseline of up to 90 days - see [Measurable Outcomes](#measurable-outcomes) |
 | Stale credentials (unused/unrotated keys, dormant users) are a common persistence vector | Structured credential-report review flags keys >90 days unrotated and MFA gaps on a defined cadence | **Credential hygiene compliance: target ≥95%** of active keys rotated within policy window |
 | Audit prep for access reviews is slow and manual | Access Analyzer findings + credential report together generate continuous, exportable evidence | **Audit evidence generation: on-demand**, not a multi-week manual collection exercise |
-| Enterprise IAM experience doesn't obviously "count" toward cloud roles | A direct, artefact-level mapping from Guardium/Tripwire practice to AWS IAM controls | Converts 20 years of enterprise IGA experience into cloud-native, interview-ready proof |
+| Enterprise IAM experience doesn't obviously "count" toward cloud roles | A direct, artefact-level mapping from Guardium/Tripwire practice to AWS IAM controls | Converts 13 years of enterprise control-monitoring experience into cloud-native, interview-ready proof |
 
 ---
 
@@ -31,7 +31,7 @@ It deploys a four-role least-privilege IAM hierarchy (`SecurityAuditor`, `Develo
 
 Identity is the #1-ranked cloud threat category industry-wide (Cloud Security Alliance, *Top Threats to Cloud Computing*, 2026) - and unlike a network perimeter, there is no single control that fixes it. It requires structural prevention (permission boundaries), continuous detection (Access Analyzer), and periodic hygiene review (credential reports) working together. This project demonstrates all three, and - critically for a governance-track candidate - demonstrates the *audit discipline* around them: every finding is logged, every control is mapped to a framework clause, and every claim is stated at the confidence level it actually deserves.
 
-For hiring managers specifically: this is the project that answers "you don't have direct cloud IAM experience - why should I trust you with our access model?" with a control-by-control equivalence to enterprise IGA practice, not an assertion of transferability.
+For hiring managers specifically: this is the project that answers "you don't have direct cloud IAM experience - why should I trust you with our access model?" with a control-by-control equivalence to enterprise practice, not an assertion of transferability.
 
 ---
 
@@ -43,7 +43,6 @@ For hiring managers specifically: this is the project that answers "you don't ha
 - **GitHub Actions CI** - `cfn-lint` + `checkov` validation on every push/PR touching this project
 ---
 
-## Architecture Diagram
 ## 📐 Architecture Diagram
 
 ```mermaid
@@ -224,23 +223,32 @@ flowchart TB
 
 ## Deliverables Checklist
 
-- [ ] `iam-governance.yaml` deployed - 4 roles + shared permission boundary, stack `CREATE_COMPLETE`
-- [ ] Boundary-violation test executed and denial confirmed (screenshot or CLI output retained)
-- [ ] IAM Access Analyzer enabled; test finding seeded, detected, and remediated
-- [ ] Credential report generated and `credential-report-analysis.md` completed
-- [ ] `.github/workflows/validate-p3.yml` created and passing (green check on PR)
-- [ ] This README completed and committed
-- [ ] Feature branch → PR → CI green → squash-merged into `main`
+- [x] `iam-governance.yaml` deployed - 4 roles + shared permission boundary, stack `CREATE_COMPLETE`
+- [x] Boundary-violation test executed and denial confirmed (screenshot or CLI output retained)
+- [x] IAM Access Analyzer enabled; test finding seeded, detected, and remediated
+- [x] Credential report generated and `credential-report-analysis.md` completed
+- [x] `.github/workflows/validate-p3.yml` created and passing (green check on PR)
+- [x] This README completed and committed
+- [x] Feature branch → PR → CI green → squash-merged into `main`
 
 ---
 
 ## Questions to Answer in Your Documentation
 
-- What assumptions did you make about the account's existing state (e.g. was root MFA already enforced) before layering this project's IAM controls on top?
-- What are this project's explicit limitations - which layers (network, data, application) does it *not* cover, and why?
-- How would the four-role model need to change for a 50-person engineering org rather than a portfolio account?
-- What would you build next - Access Analyzer organization-wide aggregation, SCPs at the AWS Organizations level, or automated credential-report remediation?
-- Where does Access Analyzer's coverage end and where does the credential report's coverage begin - can you draw that boundary precisely if asked?
+**Q: What assumptions did you make about the account's existing state before layering this project's IAM controls on top?**
+This project assumes the account-level governance baseline from Project 1 is already in place—specifically root account MFA enforcement, multi-region CloudTrail logging, the immutable SSE-KMS S3 audit bucket, and AWS Config. Project 3 builds identity governance directly on top of that foundation rather than rebuilding account-level logging and compliance controls.
+
+**Q: What are this project's explicit limitations — which layers does it not cover, and why?**
+This project is deliberately scoped to the **Identity** layer (plus CI static analysis via `cfn-lint` and `checkov`). It does not cover **Network** (no VPC deployed), **Application** (no runtime workloads), or **Data** controls beyond the `Developer` role's limited S3 scope. Data protection, logging, and real-time threat detection live in Projects 1 and 2, keeping each repo focused and auditable rather than padded.
+
+**Q: How would the four-role model need to change for a 50-person engineering org rather than a portfolio account?**
+Four static roles work for portfolio clarity, but would create permission creep or role sprawl at 50+ engineers. At that scale, I would move to federated access via AWS IAM Identity Center (SSO) backed by a corporate IdP, introduce Attribute-Based Access Control (ABAC) using session and resource tags to scope access dynamically, and enforce non-negotiable guardrails across accounts using AWS Organizations Service Control Policies (SCPs).
+
+**Q: What would you build next — organization-wide Access Analyzer, SCPs, or automated credential-report remediation?**
+In order of risk reduction: first, **AWS Organizations SCPs** to enforce preventive guardrails across every account; second, **organization-wide IAM Access Analyzer aggregation** to centralize external and cross-account exposure findings; and third, **automated credential-hygiene enforcement** (alerting key owners at 75 days and automatically disabling unrotated keys past 90 days, with a governed exception path).
+
+**Q: Where does Access Analyzer's coverage end and where does the credential report's coverage begin?**
+IAM Access Analyzer continuously evaluates **resource-based policies** (such as S3 bucket policies, KMS key policies, and IAM role trust policies) to detect unintended external or cross-account access paths. It does not inspect IAM-user credential hygiene—that is where the **Credential Report** takes over, tracking MFA enforcement, dormant accounts, and access keys unrotated past 90 days. Paired with permission boundaries (which cap maximum role permissions), the three controls cover distinct IAM risk surfaces without leaving a blind spot between them.
 
 ---
 
@@ -264,6 +272,6 @@ flowchart TB
 | 1 | Security Governance Baseline | Policy-as-code IAM, encryption, compliance, detection |
 | 2 | Threat Detection & Alerting Pipeline | EventBridge/CloudWatch real-time detection, IR runbooks |
 | **3** | **IAM Governance & Access Analysis** *(this repo)* | Least-privilege IAM, Access Analyzer, enterprise-IAM bridge |
-| 4 | AI Governance Framework (Bedrock) | AI risk register, guardrails policy, EU AI Act / ISO 42001 mapping |
+| 4 | AI Governance for Credit Decisioning | AI risk register, guardrails policy, EU AI Act / ISO 42001 mapping |
 
-**Author:** Arunkumar Devaraj ; Cloud Security Architect | IAM & Governance | CCSP, 12 years enterprise security (IBM Guardium DAM, Tripwire FIM, enterprise IAM governance) transitioning into Cloud Security Architect / Cloud Governance Lead roles.
+**Author:** Arunkumar Devaraj - Cloud Security & AI Governance | CCSP, CAIGS | 21+ years enterprise IT, including 13+ years in security (IBM Guardium DAM, Tripwire FIM) within a global regulated bank | Targeting AI Governance, AI Risk, AI Assurance and Technology Risk roles.

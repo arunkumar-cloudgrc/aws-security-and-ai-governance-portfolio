@@ -6,7 +6,7 @@ A fully documented, deployed security baseline for a single AWS account. It depl
 
 Rather than treating "security baseline" as a checklist of services turned on, this project treats it as a **governance artefact**: every control is deployed with a named regulatory driver, every control has an evidence trail, and every control is mapped to the specific framework clause it satisfies. The goal is to demonstrate the way a Cloud Security Architect or Cloud Governance Lead actually thinks ; regulatory requirement → control design → technical implementation → auditable evidence ; not just "here are some AWS services I turned on." By aligning with OWASP Top 10:2025 and CSA Top Threats 2025, this project demonstrates that governance controls are not just compliance artifacts ; they actively remediate real attack scenarios.
 
-**Author context:** Built by a 20-year enterprise security practitioner (IBM Guardium DAM, Tripwire FIM, enterprise IAM governance) transitioning that governance discipline into a native AWS control plane.
+**Author context:** Built by a security practitioner with 21+ years in enterprise IT, including 13+ years in security at a global bank (IBM Guardium DAM and Tripwire FIM) transitioning that governance discipline into a native AWS control plane.
 
 ---
 
@@ -241,17 +241,17 @@ Honest architectural trade-offs ; the kind of thing that separates "I deployed s
 
 ## Deliverables Checklist
 
-- [ ] `iam-roles.yaml` deployed ; stack status `CREATE_COMPLETE`
-- [ ] `s3-audit-bucket.yaml` deployed ; SSE-KMS, versioning, Object Lock all confirmed in console
-- [ ] AWS Config enabled + 10 managed rules deployed and evaluated
-- [ ] CloudTrail multi-region trail created, log file validation confirmed
-- [ ] GuardDuty enabled, sample findings generated and reviewed, then suspended to avoid post-trial cost
-- [ ] KMS key created with documented role separation (admin ≠ decrypt user)
-- [ ] 7 screenshots captured, account ID and ARNs redacted (see redaction checklist)
-- [ ] `mas-trm-control-mapping.md` / 13-framework mapping doc written
-- [ ] `.github/workflows/validate-p1.yml` created and passing (green check on PR)
-- [ ] This README completed and committed
-- [ ] Feature branch → PR → CI green → squash-merged into `main`
+- [x] `iam-roles.yaml` deployed ; stack status `CREATE_COMPLETE`
+- [x] `s3-audit-bucket.yaml` deployed ; SSE-KMS, versioning, Object Lock all confirmed in console
+- [x] AWS Config enabled + 10 managed rules deployed and evaluated
+- [x] CloudTrail multi-region trail created, log file validation confirmed
+- [x] GuardDuty enabled, sample findings generated and reviewed, then suspended to avoid post-trial cost
+- [x] KMS key created with documented role separation (admin ≠ decrypt user)
+- [x] 7 screenshots captured, account ID and ARNs redacted (see redaction checklist)
+- [x] `mas-trm-control-mapping.md` / 13-framework mapping doc written
+- [x] `.github/workflows/validate-p1.yml` created and passing (green check on PR)
+- [x] This README completed and committed
+- [x] Feature branch → PR → CI green → squash-merged into `main`
 
 ---
 
@@ -297,4 +297,4 @@ Each Annex A control needs an auditable evidence trail, not just a policy statem
   
 ---
 
-**Author:** Arunkumar Devaraj ; Cloud Security Architect | IAM & Governance | CCSP, 12 years enterprise security (IBM Guardium DAM, Tripwire FIM, enterprise IAM governance) transitioning into Cloud Security Architect / Cloud Governance Lead roles.
+**Author:** Arunkumar Devaraj - Cloud Security & AI Governance | CCSP, CAIGS | 21+ years enterprise IT, including 13+ years in security (IBM Guardium DAM and Tripwire FIM) within a global regulated bank | Targeting AI Governance, AI Risk, AI Assurance and Technology Risk roles.
