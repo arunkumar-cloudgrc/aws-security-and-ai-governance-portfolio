@@ -333,7 +333,7 @@ The operational core of this project — not just what fires, but what a respond
 They solve different problems. EventBridge matches discrete, meaningful API events as they happen, regardless of volume. CloudWatch Alarms are threshold-based over a metric stream, better suited to statistical conditions. I use them together deliberately.
 
 **Q: Walk me through what happens end-to-end when someone logs in as root.**
-CloudTrail records the sign-in event, the CloudWatch alarm evaluates within 60 seconds, the alarm action targets SNS, and the on-call person gets an email. They follow runbook IRP-001: confirm the source IP, decide if it's authorised, and if not, rotate credentials and start the MAS/GDPR notification clock immediately.
+CloudTrail records the sign-in event, the CloudWatch alarm evaluates within 60 seconds, the alarm action targets SNS, and the on-call person gets an email. They follow runbook IRP-002: confirm the source IP, decide if it's authorised, and if not, rotate credentials and start the MAS/GDPR notification clock immediately.
 
 **Q: Your CIS coverage number is 21% — isn't that a weakness to admit?**
 It would be a weakness to hide it. Every security programme has to prioritize, and I can explain exactly why these 3 controls came first — they map to CSA's top two ranked cloud threats industry-wide. Naming the other 10 as a documented roadmap, rather than implying complete coverage, is what I'd want to see from someone reporting to me.
@@ -375,6 +375,6 @@ This is Project 2 of a 4-project AWS Cloud Security Governance portfolio:
 | 1 | Security Governance Baseline | Policy-as-code IAM, encryption, compliance, detection |
 | **2** | ** Automated Threat Detection & Alerting Pipeline** *(this repo)* | EventBridge/CloudWatch real-time detection, IR runbooks |
 | 3 | IAM Governance & Access Analysis | Access Analyzer, credential review, enterprise-IAM bridge |
-| 4 | AI Governance Framework (Bedrock) | AI risk register, guardrails policy, EU AI Act / ISO 42001 mapping |
+| 4 | AI Governance for Credit Decisioning | AI risk register, guardrails policy, EU AI Act / ISO 42001 mapping |
 
 **Author:** Arunkumar Devaraj - Cloud Security & AI Governance | CCSP, CAIGS | 21+ years enterprise IT, including 13+ years in security (IBM Guardium DAM, Tripwire FIM) within a global regulated bank | Targeting AI Governance, AI Risk, AI Assurance and Technology Risk roles.
