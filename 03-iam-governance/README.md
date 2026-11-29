@@ -23,7 +23,7 @@ It deploys a four-role least-privilege IAM hierarchy (`SecurityAuditor`, `Develo
 | External/cross-account access exposure goes undetected between manual reviews | IAM Access Analyzer evaluates resource-based policies continuously, not on a quarterly audit cycle | **Detection latency: minutes**, vs. a manual quarterly review baseline of up to 90 days - see [Measurable Outcomes](#measurable-outcomes) |
 | Stale credentials (unused/unrotated keys, dormant users) are a common persistence vector | Structured credential-report review flags keys >90 days unrotated and MFA gaps on a defined cadence | **Credential hygiene compliance: target ≥95%** of active keys rotated within policy window |
 | Audit prep for access reviews is slow and manual | Access Analyzer findings + credential report together generate continuous, exportable evidence | **Audit evidence generation: on-demand**, not a multi-week manual collection exercise |
-| Enterprise IAM experience doesn't obviously "count" toward cloud roles | A direct, artefact-level mapping from Guardium/Tripwire practice to AWS IAM controls | Converts 20 years of enterprise IGA experience into cloud-native, interview-ready proof |
+| Enterprise IAM experience doesn't obviously "count" toward cloud roles | A direct, artefact-level mapping from Guardium/Tripwire practice to AWS IAM controls | Converts 13 years of enterprise control-monitoring experience into cloud-native, interview-ready proof |
 
 ---
 
