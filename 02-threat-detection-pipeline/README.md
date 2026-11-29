@@ -316,14 +316,14 @@ The operational core of this project — not just what fires, but what a respond
 
 ## Deliverables Checklist
 
-- [ ] `cloudwatch-alarms.yaml` deployed — 3 alarms + SNS topic, subscription confirmed
-- [ ] All 4 EventBridge rules created and verified `ENABLED` (`aws events list-rules`)
-- [ ] 4 incident-response runbooks written (IRP-001/002/003/004)
-- [ ] Screenshots captured — EventBridge rules, CloudWatch alarms, GuardDuty findings, sns topics config, AWS email notifications (account ID redacted)
-- [ ] `.github/workflows/validate-p2.yml` created and passing (green check on PR)
-- [ ] This README completed and committed
-- [ ] Feature branch → PR → CI green → squash-merged into `main`
-- [ ] LinkedIn post published (continuation of Project 1's post)
+- [x] `cloudwatch-alarms.yaml` deployed — 3 alarms + SNS topic, subscription confirmed
+- [x] All 4 EventBridge rules created and verified `ENABLED` (`aws events list-rules`)
+- [x] 4 incident-response runbooks written (IRP-001/002/003/004)
+- [x] Screenshots captured — EventBridge rules, CloudWatch alarms, GuardDuty findings, sns topics config, AWS email notifications (account ID redacted)
+- [x] `.github/workflows/validate-p2.yml` created and passing (green check on PR)
+- [x] This README completed and committed
+- [x] Feature branch → PR → CI green → squash-merged into `main`
+- [x] LinkedIn post published (continuation of Project 1's post)
 
 ---
 
