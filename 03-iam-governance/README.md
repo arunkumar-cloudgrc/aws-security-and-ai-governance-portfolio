@@ -224,13 +224,13 @@ flowchart TB
 
 ## Deliverables Checklist
 
-- [ ] `iam-governance.yaml` deployed - 4 roles + shared permission boundary, stack `CREATE_COMPLETE`
-- [ ] Boundary-violation test executed and denial confirmed (screenshot or CLI output retained)
-- [ ] IAM Access Analyzer enabled; test finding seeded, detected, and remediated
-- [ ] Credential report generated and `credential-report-analysis.md` completed
-- [ ] `.github/workflows/validate-p3.yml` created and passing (green check on PR)
-- [ ] This README completed and committed
-- [ ] Feature branch → PR → CI green → squash-merged into `main`
+- [x] `iam-governance.yaml` deployed - 4 roles + shared permission boundary, stack `CREATE_COMPLETE`
+- [x] Boundary-violation test executed and denial confirmed (screenshot or CLI output retained)
+- [x] IAM Access Analyzer enabled; test finding seeded, detected, and remediated
+- [x] Credential report generated and `credential-report-analysis.md` completed
+- [x] `.github/workflows/validate-p3.yml` created and passing (green check on PR)
+- [x] This README completed and committed
+- [x] Feature branch → PR → CI green → squash-merged into `main`
 
 ---
 
