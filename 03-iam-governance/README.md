@@ -43,7 +43,6 @@ For hiring managers specifically: this is the project that answers "you don't ha
 - **GitHub Actions CI** - `cfn-lint` + `checkov` validation on every push/PR touching this project
 ---
 
-## Architecture Diagram
 ## 📐 Architecture Diagram
 
 ```mermaid
