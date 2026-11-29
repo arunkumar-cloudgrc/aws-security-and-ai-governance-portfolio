@@ -31,7 +31,7 @@ It deploys a four-role least-privilege IAM hierarchy (`SecurityAuditor`, `Develo
 
 Identity is the #1-ranked cloud threat category industry-wide (Cloud Security Alliance, *Top Threats to Cloud Computing*, 2026) - and unlike a network perimeter, there is no single control that fixes it. It requires structural prevention (permission boundaries), continuous detection (Access Analyzer), and periodic hygiene review (credential reports) working together. This project demonstrates all three, and - critically for a governance-track candidate - demonstrates the *audit discipline* around them: every finding is logged, every control is mapped to a framework clause, and every claim is stated at the confidence level it actually deserves.
 
-For hiring managers specifically: this is the project that answers "you don't have direct cloud IAM experience - why should I trust you with our access model?" with a control-by-control equivalence to enterprise IGA practice, not an assertion of transferability.
+For hiring managers specifically: this is the project that answers "you don't have direct cloud IAM experience - why should I trust you with our access model?" with a control-by-control equivalence to enterprise practice, not an assertion of transferability.
 
 ---
 
