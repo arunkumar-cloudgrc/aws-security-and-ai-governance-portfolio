@@ -112,11 +112,11 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    G1["<b>GATE 1</b><br/>Charter &<br/>Risk Appetite<br/><i>AIGC + Legal</i>"]
-    G2["<b>GATE 2</b><br/>Data Provenance,<br/>Privacy & Fairness<br/>🚫 <b>WORKED SCENARIO: BLOCKED</b><br/><i>DPO + AI-CoE</i>"]
-    G3["<b>GATE 3</b><br/>Architecture<br/>& Ethics<br/><i>AIEC + CRO</i>"]
-    G4["<b>GATE 4</b><br/>Explainability,<br/>Oversight & Safety<br/><i>Model Risk + CISO</i>"]
-    G5["<b>GATE 5</b><br/>Bounded Release<br/>Authorisation (scenario)<br/><i>AIGC + Bus. Owner</i>"]
+    G1["<b>GATE 1</b><br/>Use Case Justification<br/>& Tier Classification<br/><i>AIGC</i>"]
+    G2["<b>GATE 2</b><br/>Data Provenance,<br/>Privacy & Fairness<br/>🚫 <b>WORKED SCENARIO: BLOCKED</b><br/><i>AIGC · DPO sign-off</i>"]
+    G3["<b>GATE 3</b><br/>Architecture, Model<br/>Selection & Security<br/><i>AIGC · Security Architecture</i>"]
+    G4["<b>GATE 4</b><br/>Explainability,<br/>Oversight & Safety<br/><i>AIGC · Compliance</i>"]
+    G5["<b>GATE 5</b><br/>Control Enforcement &<br/>Production Release (scenario)<br/><i>AIGC · CRO · Bus. Owner</i>"]
     MON["♻️ <b>CONTINUOUS MONITORING</b><br/>drift · calibration · fairness<br/>override band · latency"]
 
     G1 ==> G2 ==> G3 ==> G4 ==> G5 ==> MON
@@ -136,13 +136,13 @@ flowchart LR
 
 | Gate | Decision it answers | Authority | Outcome |
 |---|---|---|---|
-| **1** Charter & Risk Appetite | Permissible? At what tier? Can we operate it? | AIGC Chair + Legal | Worked scenario: approved as high-risk, dissent recorded; 2 other use cases rejected |
-| **2** Data Provenance, Privacy & Fairness | What data grounds it, and what can it infer? | DPO + AI-CoE | Worked scenario: 🚫 **block at 0.67** → ✅ clear at 0.89 after remediation |
-| **3** Architecture & Ethics | Layer separation, HITL triggers, vendor obligations | AIEC Chair + CRO | Worked scenario: approved; no-agentic-surface recorded as a design decision |
-| **4** Explainability, Oversight & Safety Validation | What must be true before a human may rely on output? Both layers evaluated and adversarially tested? | Head of Model Risk + CISO | Worked scenario: approved; GDR-06 recorded *Constrained*, not *Outstanding* |
-| **5** Bounded Release Authorisation | If implemented, may it carry traffic, at what scope, stoppable by whom? | AIGC + accountable business owner | Worked scenario: approved with a **500-application authorisation ceiling; not processed volume** |
+| **1** Use Case Justification & Tier Classification | Permissible? At what tier? Can we operate it? | AIGC (Legal Counsel attends, non-voting) | Worked scenario: approved as high-risk, dissent recorded; 2 other use cases rejected |
+| **2** Data Provenance, Privacy & Fairness Gating | What data grounds it, and what can it infer? | AIGC, with DPO sign-off and Model Risk independent review | Worked scenario: 🚫 **block at 0.67** → ✅ clear at 0.89 after remediation |
+| **3** Architecture, Model Selection & Security | Layer separation, HITL triggers, vendor obligations | AIGC, with Head of Security Architecture in quorum | Worked scenario: approved; no-agentic-surface recorded as a design decision |
+| **4** Explainability, Oversight & Safety Validation | What must be true before a human may rely on output? Both layers evaluated and adversarially tested? | AIGC, with Compliance sign-off | Worked scenario: approved; GDR-06 recorded *Constrained*, not *Outstanding* |
+| **5** Control Enforcement & Production Release | If implemented, may it carry traffic, at what scope, stoppable by whom? | AIGC supermajority, CRO go-live signature, accountable business owner | Worked scenario: approved with a **500-application authorisation ceiling; not processed volume** |
 
-*Four-eyes rule at every gate: no decision approved by the person who produced its evidence. Enforced by automated check in A-28.*
+*Decision authority at every gate sits with the AI Governance Committee, chaired by the Head of Model Risk (A-26, A-28). The other names are the sign-offs each gate also requires. The AI Ethics Committee has no gate authority; it can record a dissent that stays with the decision (A-42). Gate names follow A-25. Four-eyes rule at every gate: no decision approved by the person who produced its evidence. Enforced by automated check in A-28.*
 
 ---
 
