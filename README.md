@@ -105,7 +105,7 @@ In the worked scenario, counterfactual fairness testing of final decisions retur
 | Stage gates | **5** (D1–D7 mapping); worked scenario demonstrates one recorded block and no designed bypass | Documented design |
 | Risks tracked / open | **20 / 12** open by design | Documented design |
 | Failure modes analysed | **18** (FM-01 to FM-18) | Documented design |
-| Threats modelled | **12** — OWASP LLM Top 10 (2025 mapping baseline) · MITRE ATLAS | Documented design |
+| Threats modelled | **12** — OWASP Top 10 for LLM Applications (2026 edition) · MITRE ATLAS | Documented design |
 | Controls with effectiveness-testing methods specified | **12 of 17 (71%)** | Design-time definition |
 | Governance maturity | **2.6 / 5** across 15 dimensions | Self-assessment |
 | Independent assurance | **1 / 5** — no independent audit evidence exists | Self-assessment |

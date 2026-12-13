@@ -113,9 +113,9 @@ flowchart LR
 ```mermaid
 flowchart LR
     G1["<b>GATE 1</b><br/>Charter &<br/>Risk Appetite<br/><i>AIGC + Legal</i>"]
-    G2["<b>GATE 2</b><br/>Data & Privacy<br/>🚫 <b>WORKED SCENARIO: BLOCKED</b><br/><i>DPO + AI-CoE</i>"]
+    G2["<b>GATE 2</b><br/>Data Provenance,<br/>Privacy & Fairness<br/>🚫 <b>WORKED SCENARIO: BLOCKED</b><br/><i>DPO + AI-CoE</i>"]
     G3["<b>GATE 3</b><br/>Architecture<br/>& Ethics<br/><i>AIEC + CRO</i>"]
-    G4["<b>GATE 4</b><br/>Security, Safety<br/>& Fairness<br/><i>Model Risk + CISO</i>"]
+    G4["<b>GATE 4</b><br/>Explainability,<br/>Oversight & Safety<br/><i>Model Risk + CISO</i>"]
     G5["<b>GATE 5</b><br/>Bounded Release<br/>Authorisation (scenario)<br/><i>AIGC + Bus. Owner</i>"]
     MON["♻️ <b>CONTINUOUS MONITORING</b><br/>drift · calibration · fairness<br/>override band · latency"]
 
@@ -137,9 +137,9 @@ flowchart LR
 | Gate | Decision it answers | Authority | Outcome |
 |---|---|---|---|
 | **1** Charter & Risk Appetite | Permissible? At what tier? Can we operate it? | AIGC Chair + Legal | Worked scenario: approved as high-risk, dissent recorded; 2 other use cases rejected |
-| **2** Data & Privacy | What data grounds it, and what can it infer? | DPO + AI-CoE | Worked scenario: 🚫 **block at 0.67** → ✅ clear at 0.89 after remediation |
+| **2** Data Provenance, Privacy & Fairness | What data grounds it, and what can it infer? | DPO + AI-CoE | Worked scenario: 🚫 **block at 0.67** → ✅ clear at 0.89 after remediation |
 | **3** Architecture & Ethics | Layer separation, HITL triggers, vendor obligations | AIEC Chair + CRO | Worked scenario: approved; no-agentic-surface recorded as a design decision |
-| **4** Security, Safety & Fairness | Both layers evaluated? Adversarially tested? | Head of Model Risk + CISO | Worked scenario: approved; GDR-06 recorded *Constrained*, not *Outstanding* |
+| **4** Explainability, Oversight & Safety Validation | What must be true before a human may rely on output? Both layers evaluated and adversarially tested? | Head of Model Risk + CISO | Worked scenario: approved; GDR-06 recorded *Constrained*, not *Outstanding* |
 | **5** Bounded Release Authorisation | If implemented, may it carry traffic, at what scope, stoppable by whom? | AIGC + accountable business owner | Worked scenario: approved with a **500-application authorisation ceiling; not processed volume** |
 
 *Four-eyes rule at every gate: no decision approved by the person who produced its evidence. Enforced by automated check in A-28.*
@@ -309,7 +309,7 @@ Forty-one of forty-four were extended or purpose-built.
 | Framework | Provisions engaged | Gate(s) | Evidencing artefacts |
 |---|---|---|---|
 | **EU AI Act** (Reg. (EU) 2024/1689) | Art.4 · Art.6 & Annex III(5)(b) · Art.9 · Art.10 · Art.11/Annex IV · Art.12 · Art.13 · Art.14 · Art.15 · Art.26 · Art.27 · Art.72 · Art.73 · Art.86 | 1–5 | A-03 · A-09 · A-15 · A-19 · A-30 · A-36 · A-37 · A-38 |
-| **MAS TRM 2021** | Ch.3 · Ch.5 · Ch.8 · Ch.9 · Ch.10 · Ch.11.2 · Ch.13 | 1, 3, 5 | A-25 · A-17 · A-44 · A-31 · A-32 |
+| **MAS TRM 2021** (Guidelines + Notice FSM-N05) | Ch.3 · Ch.5 · Ch.7.7 · Ch.8 · Ch.9 · Ch.10 · Ch.11.2 · Ch.12.3 · Ch.13 · Notice FSM-N05 (notify MAS within 1 hour of discovering a relevant incident; root-cause report within 14 days) | 1, 3, 5 | A-25 · A-17 · A-44 · A-31 · A-32 |
 | **MAS FEAT** | Fairness · Ethics · Accountability · Transparency | 2, 3, 4 | A-15 · A-20 · A-28 · A-42 |
 | **Singapore PDPA** | Protection · Accountability · Retention Limitation · Notification · Access & Correction | 2, 5 | A-13 · A-35 · A-37 · A-41 |
 | **Model AI Governance Framework** | Internal governance · human involvement · operations mgmt · stakeholder interaction | 1, 4 | A-25 · A-36 · A-37 |
@@ -317,7 +317,7 @@ Forty-one of forty-four were extended or purpose-built.
 | **NIST AI RMF 1.0** | GOVERN · MAP · MEASURE 2.5/2.11 · MANAGE 4.1 | All | A-25 · A-08 · A-15 · A-30 |
 | **ISO/IEC 42001:2023** | Cl.5 · Cl.6 · Cl.8 · Cl.9 · Cl.10 | 1, 4, 5 | A-23 · A-26 · A-31 · A-43 |
 | **ISO/IEC 23053:2022** | ML lifecycle stages, components, stakeholder roles | 2, 3 | A-04 · A-19 · A-25 |
-| **OWASP LLM Top 10 (2025)** | LLM01 · LLM02 · LLM05 · LLM06 · LLM07 · LLM08 | 4 | A-39 · A-10 |
+| **OWASP Top 10 for LLM Applications (2026)** | LLM01 · LLM02 · LLM03 · LLM05 · LLM08 · LLM09 · LLM10 | 4 | A-39 · A-10 |
 | **MITRE ATLAS** | Evasion · exfiltration · supply chain | 4 | A-39 · A-10 |
 | **CSA AI Security Guidance** | Data, model, application, infrastructure layers | 3, 5 | A-04 · A-24 |
 | **CSA AI Controls Matrix** | Control domain coverage assessment | 4, 5 | A-39 · A-24 |
@@ -332,17 +332,19 @@ Forty-one of forty-four were extended or purpose-built.
 | Prompt injection — direct | OWASP LLM01 · ATLAS evasion | Narration | User input evaluated before retrieval; direct/obfuscated attack suite; system-prompt integrity controlled separately | Novel patterns — quarterly refresh |
 | Prompt injection — indirect | OWASP LLM01 | Narration | Retrieved content evaluated before entering the narration prompt; adversarial retrieval-borne test cases | As above |
 | Sensitive information disclosure | OWASP LLM02 | Narration | Tokenisation/masking at ingestion; synthetic-PII tests across input/retrieval/output/log; six-entity redaction pre-output **and** pre-log | Low |
-| Improper output handling | OWASP LLM05 | Orchestration | Output encoding at application boundary | Low |
-| Excessive agency | OWASP LLM06 | Orchestration | No agentic tool surface | **Eliminated by design** |
-| System prompt leakage | OWASP LLM07 | Narration | Prompt versioning/hashing for integrity plus leakage-oriented adversarial testing | Low |
-| Vector store poisoning | OWASP LLM08 · ATLAS | Retrieval | Approved-source inventory, controlled corpus/index changes, integrity hashes and targeted re-evaluation | Low |
+| Improper output handling | OWASP LLM10 | Orchestration | Output encoding at application boundary | Low |
+| Excessive agency | OWASP LLM03 | Orchestration | No agentic tool surface | **Eliminated by design** |
+| System prompt leakage | OWASP LLM08 (Hidden Context Exposure) | Narration | Prompt versioning/hashing for integrity plus leakage-oriented adversarial testing | Low |
+| Vector store poisoning | OWASP LLM09 · ATLAS | Retrieval | Approved-source inventory, controlled corpus/index changes, integrity hashes and targeted re-evaluation | Low |
 | **Model extraction** | ATLAS exfiltration | **Scoring** | Per-identity rate limiting; query-pattern alarm | Medium — monitored |
 | **Membership inference** | ATLAS exfiltration | **Scoring** | Rate limiting; no per-record confidence exposure | Medium — monitored |
-| Adversarial perturbation | ATLAS evasion | **Scoring** | Confidence thresholds; HITL routes marginal scores | Low — routed to human by design |
+| Adversarial perturbation | ATLAS evasion | **Scoring** | Confidence thresholds and HITL routing on marginal scores; input integrity checks against bureau source data; feature plausibility checks; robustness testing with manipulated inputs, including flips outside the marginal band; near-duplicate resubmission monitoring with investigation and escalation | Medium — the marginal band catches only near-boundary flips; the added controls are specified but not yet effectiveness-tested |
 | Proxy discrimination | EU AI Act Art.10 · MAS FEAT | Retrieval | Q2.4 inference assessment; counterfactual testing | Bounded by test design |
 | Ungoverned invocation | CSA AICM | Orchestration | Permission-layer enforcement; demonstrated denial required as pre-release evidence; governed exception path | **Zero appetite** — any occurrence is P1 |
 
 </details>
+
+> **Explicitly deferred:** structured dissent-record fields for AI Ethics Committee dissents (A-42 §2) — dissent ID, gate and decision affected, rationale, the AIGC's written response and date, and Board escalation flag. Proposed, not adopted; until adopted, dissents follow the existing A-42 mechanism. Due for consideration at the A-42 sunset review.
 
 ---
 
